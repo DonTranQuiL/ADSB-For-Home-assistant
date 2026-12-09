@@ -46,7 +46,11 @@ class SkyRadarFusionTracker(CoordinatorEntity, TrackerEntity):
     def __init__(self, coordinator, hex_id, on_remove=None):
         super().__init__(coordinator)
         self._hex_id = hex_id
-        self._on_remove = on_remove
+        # NOTE: do NOT name this ``_on_remove``. Home Assistant's Entity base
+        # class uses ``self._on_remove`` for the list of callbacks registered
+        # with ``async_on_remove()``; overwriting it makes adding the entity
+        # fail with "'function' object has no attribute 'append'".
+        self._remove_callback = on_remove
 
         ac_data = self._ac_live_or_offline()
         callsign = ac_data.get("flight", "").strip() or self._hex_id
@@ -58,8 +62,8 @@ class SkyRadarFusionTracker(CoordinatorEntity, TrackerEntity):
     async def async_will_remove_from_hass(self) -> None:
         """Let the platform know this tracker no longer exists."""
         await super().async_will_remove_from_hass()
-        if self._on_remove is not None:
-            self._on_remove(self._hex_id, self)
+        if self._remove_callback is not None:
+            self._remove_callback(self._hex_id, self)
 
     def _ac_live_or_offline(self):
         current_ac = next(

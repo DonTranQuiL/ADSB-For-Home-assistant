@@ -59,3 +59,38 @@ def test_device_tracker_properties_and_icons(mock_tracker_coord):
     assert tracker_heli.source_type == SourceType.GPS
     assert tracker_heli.icon == "mdi:helicopter"
     assert tracker_heli.entity_picture == "/skyradar_fusion_assets/planes/H135.png"
+
+
+def test_tracker_does_not_shadow_entity_on_remove(mock_tracker_coord):
+    """Regression: the tracker must not overwrite Entity._on_remove.
+
+    Home Assistant's entity platform calls ``entity.async_on_remove()`` while
+    adding the entity. SkyRadar 2.1.0/2.1.1 stored its own removal callback in
+    ``self._on_remove``, so that call raised
+    ``AttributeError: 'function' object has no attribute 'append'`` and no
+    tracker was ever added.
+    """
+    removed = []
+    tracker = SkyRadarFusionTracker(
+        mock_tracker_coord, "A4B5C6", lambda hex_id, ent: removed.append(hex_id)
+    )
+
+    assert not callable(tracker._on_remove)
+
+    ha_cleanup = MagicMock()
+    tracker.async_on_remove(ha_cleanup)  # must not raise
+    assert isinstance(tracker._on_remove, list)
+    assert ha_cleanup in tracker._on_remove
+
+
+@pytest.mark.asyncio
+async def test_tracker_removal_callback_still_called(mock_tracker_coord):
+    """The platform is still told when a tracker is removed."""
+    removed = []
+    tracker = SkyRadarFusionTracker(
+        mock_tracker_coord, "A4B5C6", lambda hex_id, ent: removed.append((hex_id, ent))
+    )
+
+    await tracker.async_will_remove_from_hass()
+
+    assert removed == [("A4B5C6", tracker)]
