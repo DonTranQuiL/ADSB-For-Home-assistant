@@ -100,7 +100,8 @@ No more flashing or disappearing entities on your dashboard! If the upstream API
 Standard aviation integrations spin up permanent entities for every flying hull, corrupting the Home Assistant database. This component enforces a strict **Zero-Bloat Gatekeeping Policy**:
 * Global counters (`sensor.global_emergencies`) only store lightweight data.
 * `device_tracker` entities are **only** generated for explicitly tracked targets, military, or emergencies.
-* Once a flight leaves your parameters, the integration dynamically hooks into the HA Core and applies an aggressive `force_remove`. No lingering `Unknown` states, maintaining a pristine database.
+* Automatic trackers (global military and 7700 emergencies) are removed from Home Assistant once the aircraft has been missing from the data for 10 minutes, and are created again if it returns. Leftover trackers from earlier sessions are cleaned up at startup. No lingering `Unknown` states, maintaining a pristine database.
+* Aircraft you track yourself are never expired: they stay on the map (as "Offline" when not flying) until you remove them with **Remove from track** or the clear button.
 
 ### 💾 Safe State Restoration across Reboots
 Tracking lists are stored dynamically in memory for maximum speed. On server reboots or system crashes, the specialized **`RestoreSensor` (`sensor.additional_tracked`)** reads the encrypted historical database arrays and instantly rebuilds your watchlist on startup.

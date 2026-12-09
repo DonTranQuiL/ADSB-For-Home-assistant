@@ -72,6 +72,11 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     entry.async_on_unload(entry.add_update_listener(async_reload_entry))
 
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
+
+    # All platforms are up, so the manual track list has been restored. Let the
+    # device tracker platform run its one-off orphan cleanup now.
+    coordinator.startup_complete = True
+    coordinator.async_update_listeners()
     return True
 
 

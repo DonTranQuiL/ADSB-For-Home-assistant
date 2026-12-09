@@ -2,7 +2,7 @@
 
 DOMAIN = "skyradar_fusion"
 NAME = "SkyRadar Fusion"
-VERSION = "2.0.10"
+VERSION = "2.1.2"
 
 # adsb.fi Open Data API base URL (without trailing slash to prevent double-slash path routing)
 API_BASE_URL = "https://opendata.adsb.fi/api"
@@ -31,4 +31,9 @@ MODE_SINGLE = "single_aircraft"
 MODE_ZONE = "zone_radius"
 
 DEFAULT_SCAN_INTERVAL = 10
+
+# Automatic trackers (worldwide 7700 emergencies / military aircraft that are
+# not on the manual track list) are removed once they have been absent from the
+# data for this long. Manually tracked aircraft are never expired.
+AUTO_TRACKER_EXPIRY_SECONDS = 600
 PLATFORMS = ["sensor", "device_tracker", "text", "button"]

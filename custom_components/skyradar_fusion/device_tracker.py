@@ -1,39 +1,121 @@
 """Device tracker platform for SkyRadar Fusion."""
 
+from __future__ import annotations
+
+import time
+
 from homeassistant.components.device_tracker import TrackerEntity
 from homeassistant.components.device_tracker.const import SourceType
 from homeassistant.core import callback
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
-from .const import CONF_ENABLE_TRACKER, DOMAIN
+from .const import AUTO_TRACKER_EXPIRY_SECONDS, CONF_ENABLE_TRACKER, DOMAIN
+
+
+def _now() -> float:
+    """Monotonic clock used for expiry (patched in tests)."""
+    return time.monotonic()
+
+
+def tracker_unique_id(hex_id: str) -> str:
+    """Unique id of the tracker entity for a target."""
+    return f"skyradar_fusion_{hex_id}"
 
 
 async def async_setup_entry(hass, config_entry, async_add_entities):
     coordinator = hass.data[DOMAIN][config_entry.entry_id]
 
     # Trackers that currently exist. An entity drops out of this mapping as
-    # soon as it is removed (registry removal, clear button), so the same
-    # target is recreated when it shows up again.
+    # soon as it is removed (registry removal, clear button, expiry), so the
+    # same target is recreated when it shows up again.
     current: dict[str, SkyRadarFusionTracker] = {}
+    # When each automatic (emergency / military) target was last in the data.
+    last_seen: dict[str, float] = {}
+    startup_cleanup_done = False
 
     @callback
     def _forget(hex_id: str, entity: SkyRadarFusionTracker) -> None:
         if current.get(hex_id) is entity:
             current.pop(hex_id, None)
+            last_seen.pop(hex_id, None)
+
+    def _is_manual(hex_id: str) -> bool:
+        """Manual targets stay until the user removes them."""
+        return hex_id in coordinator.tracked_list
+
+    @callback
+    def _remove_tracker(hex_id: str) -> None:
+        """Remove a tracker: entity registry entry and our own bookkeeping."""
+        entity = current.pop(hex_id, None)
+        last_seen.pop(hex_id, None)
+        registry = er.async_get(hass)
+        entity_id = registry.async_get_entity_id(
+            "device_tracker", DOMAIN, tracker_unique_id(hex_id)
+        )
+        if entity_id:
+            registry.async_remove(entity_id)
+        elif entity is not None and entity.hass is not None:
+            hass.async_create_task(entity.async_remove())
+
+    @callback
+    def _cleanup_orphans(targets: set[str]) -> None:
+        """Remove tracker registry entries nothing refers to any more.
+
+        Entries from earlier sessions that are neither manual targets nor
+        currently active automatic targets would otherwise stay around as
+        unavailable / restored entities.
+        """
+        keep = {
+            tracker_unique_id(hex_id)
+            for hex_id in set(targets) | set(current) | set(coordinator.tracked_list)
+        }
+        registry = er.async_get(hass)
+        for entry in er.async_entries_for_config_entry(registry, config_entry.entry_id):
+            if (
+                entry.domain == "device_tracker"
+                and entry.platform == DOMAIN
+                and entry.unique_id not in keep
+            ):
+                registry.async_remove(entry.entity_id)
 
     @callback
     def _update():
+        nonlocal startup_cleanup_done
+
         if not coordinator.config_entry.options.get(CONF_ENABLE_TRACKER, True):
             return
 
+        now = _now()
+        targets: set[str] = set()
         new_entities = []
 
         for ac in (coordinator.data or {}).get("tracked_aircraft", []):
             hex_id = ac.get("hex")
-            if hex_id and hex_id not in current:
+            if not hex_id:
+                continue
+            targets.add(hex_id)
+            if not _is_manual(hex_id):
+                last_seen[hex_id] = now
+            if hex_id not in current:
                 entity = SkyRadarFusionTracker(coordinator, hex_id, _forget)
                 current[hex_id] = entity
                 new_entities.append(entity)
+
+        # One-off: drop leftovers from earlier sessions. Wait until the platforms
+        # are all set up, so the manual track list has been restored first.
+        if not startup_cleanup_done and coordinator.startup_complete is True:
+            startup_cleanup_done = True
+            _cleanup_orphans(targets)
+
+        # Expire automatic trackers that have not been in the data for a while.
+        # Manual ones stay (as "Offline") until the user removes them.
+        for hex_id in list(current):
+            if hex_id in targets or _is_manual(hex_id):
+                continue
+            seen = last_seen.setdefault(hex_id, now)
+            if now - seen >= AUTO_TRACKER_EXPIRY_SECONDS:
+                _remove_tracker(hex_id)
 
         if new_entities:
             async_add_entities(new_entities)
