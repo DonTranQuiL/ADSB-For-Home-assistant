@@ -270,12 +270,14 @@ class SkyRadarFusionAPI:
     async def get_global_emergencies(self):
         """Query adsb.fi for all aircraft squawking 7700 emergency."""
         res = await self._request(f"{API_BASE_URL}/v2/sqk/7700")
-        return res.get("ac", []) if res else []
+        # None signals a failed request (as opposed to "no aircraft").
+        return res.get("ac", []) if res else None
 
     async def get_global_military(self):
         """Query adsb.fi for all active military aircraft."""
         res = await self._request(f"{API_BASE_URL}/v2/mil")
-        return res.get("ac", []) if res else []
+        # None signals a failed request (as opposed to "no aircraft").
+        return res.get("ac", []) if res else None
 
     async def get_planespotters_photo(
         self, registration: str, hex_code: str | None = None

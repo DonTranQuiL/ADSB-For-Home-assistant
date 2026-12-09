@@ -65,6 +65,9 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
         self.fr24_cache = {}
         self.recent_history = []
         self.tracker_memory = {}
+        # Set by async_setup_entry once every platform has been set up (which
+        # includes restoring the manual track list). Orphan cleanup waits for it.
+        self.startup_complete = False
 
         self.store = Store(hass, 1, f"{DOMAIN}_history_{config_entry.entry_id}")
         self._history_loaded = False
@@ -73,9 +76,16 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
         if state_obj:
             saved_list = state_obj.attributes.get("tracking_list")
             if saved_list:
-                for item in str(saved_list).split(","):
-                    if item.strip():
-                        self.add_track(item.strip())
+                # The sensor stores the list as a list; older states used a
+                # comma separated string.
+                items = (
+                    saved_list
+                    if isinstance(saved_list, (list, tuple, set))
+                    else str(saved_list).split(",")
+                )
+                for item in items:
+                    if str(item).strip():
+                        self.add_track(str(item).strip())
             elif (
                 state_obj.state
                 and not state_obj.state.isdigit()
@@ -447,11 +457,11 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
             if enable_emergencies:
                 em_raw = await self.api.get_global_emergencies()
 
-                if em_raw is None or (
-                    len(em_raw) == 0
-                    and self.data
-                    and len(self.data.get("global_emergencies", [])) > 0
-                ):
+                # None means the request failed: keep the previous data. An
+                # empty list is a real answer ("no emergencies right now") and
+                # must clear the list, otherwise the last emergency would stay
+                # (and keep its tracker) forever.
+                if em_raw is None:
                     global_emergencies_data = (
                         self.data.get("global_emergencies", []) if self.data else []
                     )
@@ -473,11 +483,7 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
 
             if enable_military:
                 mil_raw = await self.api.get_global_military()
-                if mil_raw is None or (
-                    len(mil_raw) == 0
-                    and self.data
-                    and len(self.data.get("global_military", [])) > 0
-                ):
+                if mil_raw is None:
                     global_military_data = (
                         self.data.get("global_military", []) if self.data else []
                     )
