@@ -70,9 +70,8 @@ def test_tracker_does_not_shadow_entity_on_remove(mock_tracker_coord):
     ``AttributeError: 'function' object has no attribute 'append'`` and no
     tracker was ever added.
     """
-    removed = []
     tracker = SkyRadarFusionTracker(
-        mock_tracker_coord, "A4B5C6", lambda hex_id, ent: removed.append(hex_id)
+        mock_tracker_coord, "A4B5C6", lambda hex_id, ent: None
     )
 
     assert not callable(tracker._on_remove)
