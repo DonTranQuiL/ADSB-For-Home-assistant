@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Enlem",
           "longitude": "Boylam",
-          "radius": "Yarıçap (metre)"
+          "radius": "Yarıçap (metre)",
+          "special_categories": "Özel kategorileri etkinleştir (acil durumlar, yangınla mücadele, tıbbi, planörler ve balonlar, dronlar)",
+          "firefighting_squawks": "Yangınla mücadele squawk kodları (virgülle ayrılmış, varsayılan 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 ABD yangınla mücadele koddur. Avrupa'da standart bir kod yoktur, yerel kodlarınızı buraya ekleyin."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Uçak Tanımlayıcı"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Geçersiz squawk kodu. 0 ile 7 arasında dört rakam kullanın, virgülle ayırın (örn. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Özel kategorileri etkinleştir (acil durumlar, yangınla mücadele, tıbbi, planörler ve balonlar, dronlar)",
+          "firefighting_squawks": "Yangınla mücadele squawk kodları (virgülle ayrılmış, varsayılan 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 ABD yangınla mücadele koddur. Avrupa'da standart bir kod yoktur, yerel kodlarınızı buraya ekleyin."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Geçersiz squawk kodu. 0 ile 7 arasında dört rakam kullanın, virgülle ayırın (örn. 1255)."
     }
   }
 }

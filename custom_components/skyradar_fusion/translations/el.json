@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Γεωγραφικό πλάτος",
           "longitude": "Γεωγραφικό μήκος",
-          "radius": "Ακτίνα (μέτρα)"
+          "radius": "Ακτίνα (μέτρα)",
+          "special_categories": "Ενεργοποίηση ειδικών κατηγοριών (έκτακτες ανάγκες, πυρόσβεση, ιατρικά, ανεμόπτερα και αερόστατα, drones)",
+          "firefighting_squawks": "Κωδικοί squawk πυρόσβεσης (χωρισμένοι με κόμμα, προεπιλογή 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "Το 1255 είναι ο αμερικανικός κωδικός πυρόσβεσης. Η Ευρώπη δεν έχει τυπικό κωδικό, προσθέστε εδώ τους τοπικούς σας κωδικούς."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Αναγνωριστικό αεροσκάφους"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Μη έγκυρος κωδικός squawk. Χρησιμοποιήστε τέσσερα ψηφία από 0 έως 7, χωρισμένα με κόμμα (π.χ. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Ενεργοποίηση ειδικών κατηγοριών (έκτακτες ανάγκες, πυρόσβεση, ιατρικά, ανεμόπτερα και αερόστατα, drones)",
+          "firefighting_squawks": "Κωδικοί squawk πυρόσβεσης (χωρισμένοι με κόμμα, προεπιλογή 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "Το 1255 είναι ο αμερικανικός κωδικός πυρόσβεσης. Η Ευρώπη δεν έχει τυπικό κωδικό, προσθέστε εδώ τους τοπικούς σας κωδικούς."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Μη έγκυρος κωδικός squawk. Χρησιμοποιήστε τέσσερα ψηφία από 0 έως 7, χωρισμένα με κόμμα (π.χ. 1255)."
     }
   }
 }

@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Latitud",
           "longitude": "Longitud",
-          "radius": "Radio (metros)"
+          "radius": "Radio (metros)",
+          "special_categories": "Activar categorías especiales (emergencias, extinción de incendios, médico, planeadores y globos, drones)",
+          "firefighting_squawks": "Códigos squawk de extinción de incendios (separados por comas, 1255 por defecto)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 es el código estadounidense de extinción de incendios. Europa no tiene un código estándar; añade aquí tus códigos locales."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Identificador de aeronave"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Código squawk no válido. Usa cuatro dígitos del 0 al 7, separados por comas (por ejemplo 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Activar categorías especiales (emergencias, extinción de incendios, médico, planeadores y globos, drones)",
+          "firefighting_squawks": "Códigos squawk de extinción de incendios (separados por comas, 1255 por defecto)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 es el código estadounidense de extinción de incendios. Europa no tiene un código estándar; añade aquí tus códigos locales."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Código squawk no válido. Usa cuatro dígitos del 0 al 7, separados por comas (por ejemplo 1255)."
     }
   }
 }

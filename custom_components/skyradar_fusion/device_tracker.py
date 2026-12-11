@@ -246,6 +246,7 @@ class SkyRadarFusionTracker(CoordinatorEntity, TrackerEntity):
             "Type": ac.get("t", "Unknown"),
             "Description": ac.get("desc"),
             "Category": ac.get("air_category"),
+            "Special": ac.get("special_categories") or None,
             "Altitude (ft)": ac.get("alt_baro"),
             "Target Altitude (ft)": ac.get("nav_altitude_mcp"),
             "Ground Speed (kts)": ac.get("gs"),

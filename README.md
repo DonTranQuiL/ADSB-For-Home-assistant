@@ -161,6 +161,40 @@ Add the entity directly into a Lovelace Map card. The tracked entities are not v
 * `sensor.exited_area`: Sweep counter identifying airframes leaving your metric airspace footprint.
 * `sensor.[Category]_s_in_area`: Dynamic classification trackers splitting local airspace counts on-the-fly (`Helicopters`, `Military`, `Commercial`, `Private`).
 
+### 🚨 Special Categories (optional, off by default)
+Turn on **Special categories** in the integration options (or in the zone setup step) to get five extra local counters. They only look at aircraft inside your zone and they are *extra tags*: a firefighting helicopter still counts as a helicopter. Nothing changes for existing setups until you switch it on.
+
+| Sensor | What it counts |
+| --- | --- |
+| `sensor.skyradar_fusion_emergencies_in_area` | Squawk `7700` (general emergency), `7600` (radio failure), `7500` (hijack), or any ADS-B `emergency` flag other than `none` (`lifeguard` counts as Medical instead). Each aircraft lists its emergency type. |
+| `sensor.skyradar_fusion_firefighting_in_area` | Squawk in your firefighting list (default `1255`). |
+| `sensor.skyradar_fusion_medical_in_area` | Aircraft with the `lifeguard` (medical) flag, such as air ambulances. |
+| `sensor.skyradar_fusion_gliders_balloons_in_area` | Emitter category `B1` (glider) or `B2` (lighter-than-air / balloon). |
+| `sensor.skyradar_fusion_drones_in_area` | Emitter category `B6` (UAV / drone), for the drones that broadcast ADS-B. |
+
+Each sensor's state is the count; the `aircraft` attribute lists every match (callsign, registration, hex, type, `distance_m`, `altitude`, `squawk`). Matching aircraft on the map also get a `Special` attribute listing their tags. The new sensors sit under the same SkyRadar Fusion device as all the others.
+
+**Firefighting squawk codes:** `1255` is the **US** firefighting code. Europe has no standard firefighting squawk, so use the *Firefighting squawk codes* option to enter your own comma-separated list (for example `1255, 0123`). Codes must be four digits from 0 to 7.
+
+**Automation example (alert when a firefighting aircraft is nearby):**
+
+```yaml
+automation:
+  - alias: "Firefighting aircraft nearby"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.skyradar_fusion_firefighting_in_area
+        above: 0
+    actions:
+      - action: notify.notify
+        data:
+          title: "Firefighting aircraft nearby"
+          message: >
+            {% set a = state_attr('sensor.skyradar_fusion_firefighting_in_area', 'aircraft') %}
+            {% set names = a | selectattr('callsign', 'defined') | map(attribute='callsign') | list %}
+            {{ names | join(', ') if names else 'An aircraft' }} is in your area.
+```
+
 ### 🌍 Global Strategic Radars
 * **Global Emergency Radar (Squawk 7700):** Continually monitors the entire planet for active transponders broadcasting an emergency. Generates instant map trackers for affected flights!
 * **Global Military Radar:** Monitors active tactical airframes across the globe, listing absolute frame data and generating live map trackers for all military assets.

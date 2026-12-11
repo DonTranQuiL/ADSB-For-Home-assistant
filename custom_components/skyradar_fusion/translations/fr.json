@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Latitude",
           "longitude": "Longitude",
-          "radius": "Rayon (mètres)"
+          "radius": "Rayon (mètres)",
+          "special_categories": "Activer les catégories spéciales (urgences, lutte contre les incendies, médical, planeurs & ballons, drones)",
+          "firefighting_squawks": "Codes squawk de lutte contre les incendies (séparés par des virgules, 1255 par défaut)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 est le code américain de lutte contre les incendies. L'Europe n'a pas de code standard, ajoutez ici vos codes locaux."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Identifiant de l'appareil"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Code squawk invalide. Utilisez quatre chiffres de 0 à 7, séparés par des virgules (par exemple 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Activer les catégories spéciales (urgences, lutte contre les incendies, médical, planeurs & ballons, drones)",
+          "firefighting_squawks": "Codes squawk de lutte contre les incendies (séparés par des virgules, 1255 par défaut)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 est le code américain de lutte contre les incendies. L'Europe n'a pas de code standard, ajoutez ici vos codes locaux."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Code squawk invalide. Utilisez quatre chiffres de 0 à 7, séparés par des virgules (par exemple 1255)."
     }
   }
 }

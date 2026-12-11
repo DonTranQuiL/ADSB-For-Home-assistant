@@ -2,16 +2,20 @@
 
 from homeassistant.components.sensor import RestoreSensor, SensorEntity
 from homeassistant.const import EntityCategory
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 
 from .const import (
+    CONF_FIREFIGHTING_SQUAWKS,
     CONF_GLOBAL_EMERGENCY,
     CONF_GLOBAL_MILITARY,
+    CONF_SPECIAL_CATEGORIES,
     DOMAIN,
     MODE_ZONE,
     VERSION,
 )
+from .special import SPECIAL_SENSORS, parse_squawk_list
 
 CATEGORIES = ["helicopter", "military", "commercial", "private"]
 
@@ -52,6 +56,25 @@ async def async_setup_entry(hass, config_entry, async_add_entities):
     if config_entry.data.get("tracking_mode") == MODE_ZONE:
         for cat in CATEGORIES:
             entities.append(SkyRadarFusionCategorySensor(coordinator, cat))
+
+    if config_entry.data.get("tracking_mode") == MODE_ZONE:
+        if config_entry.options.get(
+            CONF_SPECIAL_CATEGORIES,
+            config_entry.data.get(CONF_SPECIAL_CATEGORIES, False),
+        ):
+            for key, (name, icon) in SPECIAL_SENSORS.items():
+                entities.append(
+                    SkyRadarFusionSpecialSensor(coordinator, key, name, icon)
+                )
+        else:
+            # Option is off: remove special sensors left over from an earlier run.
+            registry = er.async_get(hass)
+            for key in SPECIAL_SENSORS:
+                entity_id = registry.async_get_entity_id(
+                    "sensor", DOMAIN, f"skyradar_fusion_{key}_{config_entry.entry_id}"
+                )
+                if entity_id:
+                    registry.async_remove(entity_id)
 
     if config_entry.options.get(CONF_GLOBAL_EMERGENCY, False):
         entities.append(
@@ -211,6 +234,41 @@ class SkyRadarFusionCategorySensor(SkyRadarFusionSensorBase):
             if self.coordinator.data
             else 0
         )
+
+
+class SkyRadarFusionSpecialSensor(SkyRadarFusionSensorBase):
+    """Count of aircraft in the area that match one special category."""
+
+    def __init__(self, coordinator, key, name, icon):
+        super().__init__(coordinator)
+        self._key = key
+        self._attr_name = name
+        self._attr_icon = icon
+        self._attr_unique_id = (
+            f"skyradar_fusion_{key}_{coordinator.config_entry.entry_id}"
+        )
+
+    def _aircraft(self):
+        if not self.coordinator.data:
+            return []
+        return self.coordinator.data.get("special", {}).get(self._key, [])
+
+    @property
+    def native_value(self):
+        return len(self._aircraft())
+
+    @property
+    def extra_state_attributes(self):
+        attrs = {"aircraft": self._aircraft()}
+        if self._key == "firefighting":
+            options = self.coordinator.config_entry.options
+            data = self.coordinator.config_entry.data
+            attrs["squawk_codes"] = parse_squawk_list(
+                options.get(
+                    CONF_FIREFIGHTING_SQUAWKS, data.get(CONF_FIREFIGHTING_SQUAWKS)
+                )
+            )[0]
+        return attrs
 
 
 class SkyRadarFusionGlobalSensor(SkyRadarFusionSensorBase):

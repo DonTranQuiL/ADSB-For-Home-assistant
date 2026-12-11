@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Breitengrad",
           "longitude": "Längengrad",
-          "radius": "Radius (Meter)"
+          "radius": "Radius (Meter)",
+          "special_categories": "Spezielle Kategorien aktivieren (Notfälle, Brandbekämpfung, Medizin, Segelflieger & Ballone, Drohnen)",
+          "firefighting_squawks": "Squawk-Codes Brandbekämpfung (kommagetrennt, Standard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 ist der US-Code für Brandbekämpfung. Europa hat keinen Standardcode, trage hier deine lokalen Codes ein."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Flugzeugidentifikator"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ungültiger Squawk-Code. Vier Ziffern von 0 bis 7, durch Kommas getrennt (z. B. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Spezielle Kategorien aktivieren (Notfälle, Brandbekämpfung, Medizin, Segelflieger & Ballone, Drohnen)",
+          "firefighting_squawks": "Squawk-Codes Brandbekämpfung (kommagetrennt, Standard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 ist der US-Code für Brandbekämpfung. Europa hat keinen Standardcode, trage hier deine lokalen Codes ein."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ungültiger Squawk-Code. Vier Ziffern von 0 bis 7, durch Kommas getrennt (z. B. 1255)."
     }
   }
 }

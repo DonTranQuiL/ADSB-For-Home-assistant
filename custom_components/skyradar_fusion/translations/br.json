@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Ledred",
           "longitude": "Hedred",
-          "radius": "Skin (metradoù)"
+          "radius": "Skin (metradoù)",
+          "special_categories": "Enable special categories (emergencies, firefighting, medical, gliders & balloons, drones)",
+          "firefighting_squawks": "Firefighting squawk codes (comma-separated, default 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 is the US firefighting code. Europe has no standard firefighting squawk, so add your local codes here."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Naoueder ar c'harr-nij"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Invalid squawk code. Use four digits from 0 to 7, separated by commas (for example 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Enable special categories (emergencies, firefighting, medical, gliders & balloons, drones)",
+          "firefighting_squawks": "Firefighting squawk codes (comma-separated, default 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 is the US firefighting code. Europe has no standard firefighting squawk, so add your local codes here."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Invalid squawk code. Use four digits from 0 to 7, separated by commas (for example 1255)."
     }
   }
 }

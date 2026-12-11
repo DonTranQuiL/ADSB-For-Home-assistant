@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Breddegrad",
           "longitude": "Lengdegrad",
-          "radius": "Radius (meter)"
+          "radius": "Radius (meter)",
+          "special_categories": "Aktiver spesialkategorier (nødsituasjoner, brannslokking, medisinsk, seilfly og ballonger, droner)",
+          "firefighting_squawks": "Squawk-koder for brannslokking (kommaseparert, standard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 er den amerikanske koden for brannslokking. Europa har ingen standardkode, legg til dine lokale koder her."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Flyidentifikator"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ugyldig squawk-kode. Bruk fire sifre fra 0 til 7, atskilt med komma (f.eks. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Aktiver spesialkategorier (nødsituasjoner, brannslokking, medisinsk, seilfly og ballonger, droner)",
+          "firefighting_squawks": "Squawk-koder for brannslokking (kommaseparert, standard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 er den amerikanske koden for brannslokking. Europa har ingen standardkode, legg til dine lokale koder her."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ugyldig squawk-kode. Bruk fire sifre fra 0 til 7, atskilt med komma (f.eks. 1255)."
     }
   }
 }

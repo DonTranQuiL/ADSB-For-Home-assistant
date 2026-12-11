@@ -12,7 +12,12 @@
         "data": {
           "latitude": "위도",
           "longitude": "경도",
-          "radius": "반경(미터)"
+          "radius": "반경(미터)",
+          "special_categories": "특수 카테고리 사용 (비상, 소방, 의료, 글라이더 및 기구, 드론)",
+          "firefighting_squawks": "소방 스쿼크 코드 (쉼표로 구분, 기본값 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255는 미국의 소방 코드입니다. 유럽에는 표준 코드가 없으므로 지역 코드를 여기에 추가하세요."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "항공기 식별자"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "잘못된 스쿼크 코드입니다. 0~7 사이의 숫자 4자리를 쉼표로 구분해 입력하세요 (예: 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "특수 카테고리 사용 (비상, 소방, 의료, 글라이더 및 기구, 드론)",
+          "firefighting_squawks": "소방 스쿼크 코드 (쉼표로 구분, 기본값 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255는 미국의 소방 코드입니다. 유럽에는 표준 코드가 없으므로 지역 코드를 여기에 추가하세요."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "잘못된 스쿼크 코드입니다. 0~7 사이의 숫자 4자리를 쉼표로 구분해 입력하세요 (예: 1255)."
     }
   }
 }

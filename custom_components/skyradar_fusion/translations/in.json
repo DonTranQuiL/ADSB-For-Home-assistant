@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Garis Lintang",
           "longitude": "Garis Bujur",
-          "radius": "Radius (meter)"
+          "radius": "Radius (meter)",
+          "special_categories": "Aktifkan kategori khusus (darurat, pemadam kebakaran, medis, pesawat layang & balon, drone)",
+          "firefighting_squawks": "Kode squawk pemadam kebakaran (dipisah koma, default 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 adalah kode pemadam kebakaran AS. Eropa tidak punya kode standar, tambahkan kode lokal Anda di sini."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Pengenal Pesawat"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Kode squawk tidak valid. Gunakan empat digit dari 0 sampai 7, dipisah koma (contoh 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Aktifkan kategori khusus (darurat, pemadam kebakaran, medis, pesawat layang & balon, drone)",
+          "firefighting_squawks": "Kode squawk pemadam kebakaran (dipisah koma, default 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 adalah kode pemadam kebakaran AS. Eropa tidak punya kode standar, tambahkan kode lokal Anda di sini."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Kode squawk tidak valid. Gunakan empat digit dari 0 sampai 7, dipisah koma (contoh 1255)."
     }
   }
 }

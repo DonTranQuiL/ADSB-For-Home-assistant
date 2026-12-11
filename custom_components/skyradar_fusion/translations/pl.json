@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Szerokość geograficzna",
           "longitude": "Długość geograficzna",
-          "radius": "Promień (metry)"
+          "radius": "Promień (metry)",
+          "special_categories": "Włącz kategorie specjalne (awarie, gaszenie pożarów, medyczne, szybowce i balony, drony)",
+          "firefighting_squawks": "Kody squawk gaszenia pożarów (rozdzielone przecinkami, domyślnie 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 to amerykański kod gaszenia pożarów. Europa nie ma kodu standardowego, dodaj tutaj swoje lokalne kody."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Identyfikator statku powietrznego"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Nieprawidłowy kod squawk. Użyj czterech cyfr od 0 do 7, oddzielonych przecinkami (np. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Włącz kategorie specjalne (awarie, gaszenie pożarów, medyczne, szybowce i balony, drony)",
+          "firefighting_squawks": "Kody squawk gaszenia pożarów (rozdzielone przecinkami, domyślnie 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 to amerykański kod gaszenia pożarów. Europa nie ma kodu standardowego, dodaj tutaj swoje lokalne kody."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Nieprawidłowy kod squawk. Użyj czterech cyfr od 0 do 7, oddzielonych przecinkami (np. 1255)."
     }
   }
 }

@@ -8,6 +8,7 @@ from homeassistant.helpers import config_validation as cv
 from .const import (
     CONF_ADVANCED_ADSB_FILTER,
     CONF_ENABLE_FR24_ENRICHMENT,
+    CONF_FIREFIGHTING_SQUAWKS,
     CONF_FR24_COMMERCIAL,
     CONF_FR24_HELICOPTER,
     CONF_FR24_PRIVATE,
@@ -19,11 +20,14 @@ from .const import (
     CONF_LATITUDE,
     CONF_LONGITUDE,
     CONF_RADIUS,
+    CONF_SPECIAL_CATEGORIES,
     CONF_TRACKING_MODE,
+    DEFAULT_FIREFIGHTING_SQUAWKS,
     DOMAIN,
     MODE_SINGLE,
     MODE_ZONE,
 )
+from .special import parse_squawk_list
 
 
 class SkyRadarFusionConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
@@ -51,13 +55,27 @@ class SkyRadarFusionConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         )
 
     async def async_step_zone(self, user_input=None):
+        errors = {}
         if user_input is not None:
-            return self.async_create_entry(
-                title="Zone Tracking",
-                data={CONF_TRACKING_MODE: MODE_ZONE, **user_input},
-            )
+            user_input = dict(user_input)
+            if user_input.get(CONF_SPECIAL_CATEGORIES):
+                valid, invalid = parse_squawk_list(
+                    user_input.get(CONF_FIREFIGHTING_SQUAWKS)
+                )
+                if invalid:
+                    errors[CONF_FIREFIGHTING_SQUAWKS] = "invalid_squawks"
+                else:
+                    user_input[CONF_FIREFIGHTING_SQUAWKS] = ",".join(valid)
+            else:
+                user_input.pop(CONF_FIREFIGHTING_SQUAWKS, None)
+            if not errors:
+                return self.async_create_entry(
+                    title="Zone Tracking",
+                    data={CONF_TRACKING_MODE: MODE_ZONE, **user_input},
+                )
         return self.async_show_form(
             step_id="zone",
+            errors=errors,
             data_schema=vol.Schema(
                 {
                     vol.Required(
@@ -67,6 +85,11 @@ class SkyRadarFusionConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
                         CONF_LONGITUDE, default=self.hass.config.longitude
                     ): cv.longitude,
                     vol.Required(CONF_RADIUS, default=5000): int,
+                    vol.Optional(CONF_SPECIAL_CATEGORIES, default=False): bool,
+                    vol.Optional(
+                        CONF_FIREFIGHTING_SQUAWKS,
+                        default=DEFAULT_FIREFIGHTING_SQUAWKS,
+                    ): str,
                 }
             ),
         )
@@ -100,8 +123,20 @@ class SkyRadarFusionOptionsFlow(config_entries.OptionsFlow):
 
     async def async_step_init(self, user_input=None):
         options = dict(self._config_entry.options)
+        errors = {}
 
         if user_input is not None:
+            special_on = user_input.get(CONF_SPECIAL_CATEGORIES, False)
+            squawks, invalid = parse_squawk_list(
+                user_input.get(CONF_FIREFIGHTING_SQUAWKS)
+            )
+            if special_on and invalid:
+                errors[CONF_FIREFIGHTING_SQUAWKS] = "invalid_squawks"
+        if user_input is not None and not errors:
+            options[CONF_SPECIAL_CATEGORIES] = special_on
+            options[CONF_FIREFIGHTING_SQUAWKS] = (
+                ",".join(squawks) if not invalid else DEFAULT_FIREFIGHTING_SQUAWKS
+            )
             options[CONF_LATITUDE] = user_input.get(CONF_LATITUDE)
             options[CONF_LONGITUDE] = user_input.get(CONF_LONGITUDE)
             options[CONF_RADIUS] = user_input.get(
@@ -167,6 +202,24 @@ class SkyRadarFusionOptionsFlow(config_entries.OptionsFlow):
                 CONF_FR24_HELICOPTER, default=options.get(CONF_FR24_HELICOPTER, False)
             ): bool,
             vol.Optional(CONF_ADVANCED_ADSB_FILTER, default=current_advanced): str,
+            vol.Optional(
+                CONF_SPECIAL_CATEGORIES,
+                default=options.get(
+                    CONF_SPECIAL_CATEGORIES,
+                    entry.data.get(CONF_SPECIAL_CATEGORIES, False),
+                ),
+            ): bool,
+            vol.Optional(
+                CONF_FIREFIGHTING_SQUAWKS,
+                default=options.get(
+                    CONF_FIREFIGHTING_SQUAWKS,
+                    entry.data.get(
+                        CONF_FIREFIGHTING_SQUAWKS, DEFAULT_FIREFIGHTING_SQUAWKS
+                    ),
+                ),
+            ): str,
         }
 
-        return self.async_show_form(step_id="init", data_schema=vol.Schema(schema_dict))
+        return self.async_show_form(
+            step_id="init", data_schema=vol.Schema(schema_dict), errors=errors
+        )

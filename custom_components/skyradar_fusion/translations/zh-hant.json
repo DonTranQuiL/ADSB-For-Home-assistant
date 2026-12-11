@@ -12,7 +12,12 @@
         "data": {
           "latitude": "緯度",
           "longitude": "經度",
-          "radius": "半徑（公尺）"
+          "radius": "半徑（公尺）",
+          "special_categories": "啟用特殊類別（緊急情況、消防、醫療、滑翔機與氣球、無人機）",
+          "firefighting_squawks": "消防應答機代碼（以逗號分隔，預設 1255）"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 是美國的消防代碼。歐洲沒有標準代碼，請在此新增您當地的代碼。"
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "飛機識別碼"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "應答機代碼無效。請使用 0 到 7 的四位數字，以逗號分隔（例如 1255）。"
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "啟用特殊類別（緊急情況、消防、醫療、滑翔機與氣球、無人機）",
+          "firefighting_squawks": "消防應答機代碼（以逗號分隔，預設 1255）"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 是美國的消防代碼。歐洲沒有標準代碼，請在此新增您當地的代碼。"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "應答機代碼無效。請使用 0 到 7 的四位數字，以逗號分隔（例如 1255）。"
     }
   }
 }
