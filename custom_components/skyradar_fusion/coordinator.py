@@ -13,6 +13,7 @@ from .api import SkyRadarFusionAPI
 from .const import (
     CONF_ADVANCED_ADSB_FILTER,
     CONF_ENABLE_FR24_ENRICHMENT,
+    CONF_FIREFIGHTING_SQUAWKS,
     CONF_FR24_COMMERCIAL,
     CONF_FR24_HELICOPTER,
     CONF_FR24_PRIVATE,
@@ -22,11 +23,14 @@ from .const import (
     CONF_LATITUDE,
     CONF_LONGITUDE,
     CONF_RADIUS,
+    CONF_SPECIAL_CATEGORIES,
     CONF_TRACKING_MODE,
+    DEFAULT_FIREFIGHTING_SQUAWKS,
     DEFAULT_SCAN_INTERVAL,
     DOMAIN,
     MODE_ZONE,
 )
+from .special import SPECIAL_KEYS, classify_special, parse_squawk_list, summarize
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -100,6 +104,12 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
             _LOGGER,
             name=DOMAIN,
             update_interval=timedelta(seconds=DEFAULT_SCAN_INTERVAL),
+        )
+
+    def _option(self, key, default):
+        """Read an option, falling back to the initial config data."""
+        return self.config_entry.options.get(
+            key, self.config_entry.data.get(key, default)
         )
 
     def add_track(self, identifier):
@@ -388,6 +398,11 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
                 "commercial": 0,
                 "private": 0,
             }
+            enable_special = self._option(CONF_SPECIAL_CATEGORIES, False)
+            firefighting_squawks, _invalid = parse_squawk_list(
+                self._option(CONF_FIREFIGHTING_SQUAWKS, DEFAULT_FIREFIGHTING_SQUAWKS)
+            )
+            special = {key: [] for key in SPECIAL_KEYS} if enable_special else {}
             closest_aircraft = None
             closest_distance_meters = float("inf")
             filtered_aircraft = []
@@ -412,6 +427,8 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
                     if self.data:
                         filtered_aircraft = self.data.get("aircraft", [])
                         cat_counts = self.data.get("counts", cat_counts)
+                        if enable_special:
+                            special = self.data.get("special", special)
                         closest_aircraft = self.data.get("closest", None)
                         current_hexes = self.previous_hexes or set()
                 else:
@@ -430,6 +447,12 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
                             clean_ac = self.clean_aircraft_data(ac)
                             clean_ac["distance_meter"] = round(dist_meters, 1)
                             cat_counts[clean_ac["air_category"]] += 1
+                            if enable_special:
+                                tags = classify_special(clean_ac, firefighting_squawks)
+                                if tags:
+                                    clean_ac["special_categories"] = tags
+                                for tag in tags:
+                                    special[tag].append(summarize(clean_ac, tag))
                             filtered_aircraft.append(clean_ac)
 
                             if dist_meters < closest_distance_meters:
@@ -828,6 +851,7 @@ class SkyRadarFusionCoordinator(DataUpdateCoordinator):
                 "global_military": global_military_data,
                 "total": len(filtered_aircraft),
                 "counts": cat_counts,
+                "special": special,
                 "closest": closest_aircraft,
                 "entered": self.entered_area,
                 "exited": self.exited_area,

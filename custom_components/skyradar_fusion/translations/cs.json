@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Zeměpisná šířka",
           "longitude": "Zeměpisná délka",
-          "radius": "Poloměr (metry)"
+          "radius": "Poloměr (metry)",
+          "special_categories": "Povolit speciální kategorie (nouzové situace, hašení požárů, zdravotnické, kluzáky a balony, drony)",
+          "firefighting_squawks": "Kódy squawk pro hašení požárů (oddělené čárkami, výchozí 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 je americký kód pro hašení požárů. Evropa nemá standardní kód, přidejte zde své místní kódy."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Identifikátor letadla"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Neplatný kód squawk. Použijte čtyři číslice od 0 do 7 oddělené čárkami (např. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Povolit speciální kategorie (nouzové situace, hašení požárů, zdravotnické, kluzáky a balony, drony)",
+          "firefighting_squawks": "Kódy squawk pro hašení požárů (oddělené čárkami, výchozí 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 je americký kód pro hašení požárů. Evropa nemá standardní kód, přidejte zde své místní kódy."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Neplatný kód squawk. Použijte čtyři číslice od 0 do 7 oddělené čárkami (např. 1255)."
     }
   }
 }

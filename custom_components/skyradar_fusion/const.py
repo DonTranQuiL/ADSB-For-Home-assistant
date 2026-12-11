@@ -2,7 +2,7 @@
 
 DOMAIN = "skyradar_fusion"
 NAME = "SkyRadar Fusion"
-VERSION = "2.1.2"
+VERSION = "2.2.0-beta.1"
 
 # adsb.fi Open Data API base URL (without trailing slash to prevent double-slash path routing)
 API_BASE_URL = "https://opendata.adsb.fi/api"
@@ -26,6 +26,12 @@ CONF_GLOBAL_EMERGENCY = "global_emergency"
 CONF_GLOBAL_MILITARY = "global_military"
 
 CONF_ENABLE_TRACKER = "enable_tracker"
+
+# Special categories (extra local "in area" counters, off by default)
+CONF_SPECIAL_CATEGORIES = "special_categories"
+CONF_FIREFIGHTING_SQUAWKS = "firefighting_squawks"
+# 1255 is the US firefighting squawk. Europe has no standard one.
+DEFAULT_FIREFIGHTING_SQUAWKS = "1255"
 
 MODE_SINGLE = "single_aircraft"
 MODE_ZONE = "zone_radius"

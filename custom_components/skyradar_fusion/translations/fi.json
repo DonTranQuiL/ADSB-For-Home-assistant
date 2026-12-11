@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Leveysaste",
           "longitude": "Pituusaste",
-          "radius": "Säde (metriä)"
+          "radius": "Säde (metriä)",
+          "special_categories": "Ota käyttöön erikoisluokat (hätätilanteet, palontorjunta, lääkintä, purjelentokoneet ja ilmapallot, droonit)",
+          "firefighting_squawks": "Palontorjunnan squawk-koodit (pilkuilla erotettuina, oletus 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 on Yhdysvaltain palontorjuntakoodi. Euroopassa ei ole vakiokoodia, lisää tähän paikalliset koodisi."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Lentokoneen tunniste"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Virheellinen squawk-koodi. Käytä neljää numeroa väliltä 0–7, pilkuilla erotettuina (esim. 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Ota käyttöön erikoisluokat (hätätilanteet, palontorjunta, lääkintä, purjelentokoneet ja ilmapallot, droonit)",
+          "firefighting_squawks": "Palontorjunnan squawk-koodit (pilkuilla erotettuina, oletus 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 on Yhdysvaltain palontorjuntakoodi. Euroopassa ei ole vakiokoodia, lisää tähän paikalliset koodisi."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Virheellinen squawk-koodi. Käytä neljää numeroa väliltä 0–7, pilkuilla erotettuina (esim. 1255)."
     }
   }
 }

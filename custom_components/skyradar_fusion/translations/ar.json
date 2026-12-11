@@ -12,7 +12,12 @@
         "data": {
           "latitude": "خط العرض",
           "longitude": "خط الطول",
-          "radius": "نصف القطر (بالأمتار)"
+          "radius": "نصف القطر (بالأمتار)",
+          "special_categories": "تفعيل الفئات الخاصة (الطوارئ، مكافحة الحرائق، الطبية، الطائرات الشراعية والمناطيد، الطائرات المسيّرة)",
+          "firefighting_squawks": "رموز squawk لمكافحة الحرائق (مفصولة بفواصل، الافتراضي 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 هو الرمز الأمريكي لمكافحة الحرائق. لا يوجد رمز قياسي في أوروبا، أضف رموزك المحلية هنا."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "معرف الطائرة"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "رمز squawk غير صالح. استخدم أربعة أرقام من 0 إلى 7 مفصولة بفواصل (مثال: 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "تفعيل الفئات الخاصة (الطوارئ، مكافحة الحرائق، الطبية، الطائرات الشراعية والمناطيد، الطائرات المسيّرة)",
+          "firefighting_squawks": "رموز squawk لمكافحة الحرائق (مفصولة بفواصل، الافتراضي 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 هو الرمز الأمريكي لمكافحة الحرائق. لا يوجد رمز قياسي في أوروبا، أضف رموزك المحلية هنا."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "رمز squawk غير صالح. استخدم أربعة أرقام من 0 إلى 7 مفصولة بفواصل (مثال: 1255)."
     }
   }
 }

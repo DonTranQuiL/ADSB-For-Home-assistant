@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Breedtegraad",
           "longitude": "Lengtegraad",
-          "radius": "Radius (meters)"
+          "radius": "Radius (meters)",
+          "special_categories": "Speciale categorieën inschakelen (noodgevallen, brandbestrijding, medisch, zweefvliegtuigen & ballonnen, drones)",
+          "firefighting_squawks": "Squawk-codes brandbestrijding (kommagescheiden, standaard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 is de Amerikaanse code voor brandbestrijding. Europa heeft geen standaardcode, voeg hier je lokale codes toe."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Vliegtuig Identificatie"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ongeldige squawk-code. Gebruik vier cijfers van 0 tot 7, gescheiden door komma's (bijvoorbeeld 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Verrijk Commerciële Vluchten",
           "fr24_private": "Verrijk Privévliegtuigen",
           "fr24_helicopter": "Verrijk Helikopters",
-          "advanced_adsb_filter": "Geavanceerd ADS-B Filter (bijv. A3, A5) - Overschrijft vinkjes"
+          "advanced_adsb_filter": "Geavanceerd ADS-B Filter (bijv. A3, A5) - Overschrijft vinkjes",
+          "special_categories": "Speciale categorieën inschakelen (noodgevallen, brandbestrijding, medisch, zweefvliegtuigen & ballonnen, drones)",
+          "firefighting_squawks": "Squawk-codes brandbestrijding (kommagescheiden, standaard 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 is de Amerikaanse code voor brandbestrijding. Europa heeft geen standaardcode, voeg hier je lokale codes toe."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Ongeldige squawk-code. Gebruik vier cijfers van 0 tot 7, gescheiden door komma's (bijvoorbeeld 1255)."
     }
   }
 }

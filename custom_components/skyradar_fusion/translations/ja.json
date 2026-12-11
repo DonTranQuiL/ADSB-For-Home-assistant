@@ -12,7 +12,12 @@
         "data": {
           "latitude": "緯度",
           "longitude": "経度",
-          "radius": "半径（メートル）"
+          "radius": "半径（メートル）",
+          "special_categories": "特別カテゴリを有効にする（緊急事態、消防、医療、グライダー・気球、ドローン）",
+          "firefighting_squawks": "消防のスコーク コード（カンマ区切り、既定値 1255）"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 は米国の消防用コードです。ヨーロッパには標準のコードがないため、地域のコードをここに追加してください。"
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "航空機識別子"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "無効なスコーク コードです。0〜7 の 4 桁の数字をカンマで区切って入力してください（例: 1255）。"
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "特別カテゴリを有効にする（緊急事態、消防、医療、グライダー・気球、ドローン）",
+          "firefighting_squawks": "消防のスコーク コード（カンマ区切り、既定値 1255）"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 は米国の消防用コードです。ヨーロッパには標準のコードがないため、地域のコードをここに追加してください。"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "無効なスコーク コードです。0〜7 の 4 桁の数字をカンマで区切って入力してください（例: 1255）。"
     }
   }
 }

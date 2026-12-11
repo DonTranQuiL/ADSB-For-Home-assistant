@@ -12,7 +12,12 @@
         "data": {
           "latitude": "Широта",
           "longitude": "Довгота",
-          "radius": "Радіус (у метрах)"
+          "radius": "Радіус (у метрах)",
+          "special_categories": "Увімкнути спеціальні категорії (надзвичайні ситуації, пожежогасіння, медичні, планери та аеростати, дрони)",
+          "firefighting_squawks": "Squawk-коди пожежогасіння (через кому, за замовчуванням 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 — американський код пожежогасіння. У Європі стандартного коду немає, додайте тут свої місцеві коди."
         }
       },
       "single": {
@@ -22,6 +27,9 @@
           "identifier": "Ідентифікатор літака"
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Недійсний squawk-код. Використовуйте чотири цифри від 0 до 7 через кому (наприклад, 1255)."
     }
   },
   "options": {
@@ -40,9 +48,17 @@
           "fr24_commercial": "Enrich Commercial Flights",
           "fr24_private": "Enrich Private Aircraft",
           "fr24_helicopter": "Enrich Helicopters",
-          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes"
+          "advanced_adsb_filter": "Advanced ADS-B Filter (e.g., A3, A5) - Overrides checkboxes",
+          "special_categories": "Увімкнути спеціальні категорії (надзвичайні ситуації, пожежогасіння, медичні, планери та аеростати, дрони)",
+          "firefighting_squawks": "Squawk-коди пожежогасіння (через кому, за замовчуванням 1255)"
+        },
+        "data_description": {
+          "firefighting_squawks": "1255 — американський код пожежогасіння. У Європі стандартного коду немає, додайте тут свої місцеві коди."
         }
       }
+    },
+    "error": {
+      "invalid_squawks": "Недійсний squawk-код. Використовуйте чотири цифри від 0 до 7 через кому (наприклад, 1255)."
     }
   }
 }
