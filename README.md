@@ -16,6 +16,7 @@
 [![Code Checks](https://img.shields.io/github/actions/workflow/status/DonTranQuiL/ADSB-For-Home-assistant/codechecker.yml?style=for-the-badge&label=CODE%20CHECKS&color=5dbb0f)](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/actions)
 [![Tests](https://img.shields.io/github/actions/workflow/status/DonTranQuiL/ADSB-For-Home-assistant/pytest.yml?style=for-the-badge&label=TESTS&color=5dbb0f)](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/actions)
 [![HACS Validation](https://img.shields.io/github/actions/workflow/status/DonTranQuiL/ADSB-For-Home-assistant/hacs.yaml?style=for-the-badge&label=HACS%20VALIDATION&color=5dbb0f)](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/actions)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/DonTranQuiL/ADSB-For-Home-assistant/codeql.yml?style=for-the-badge&label=CodeQL)](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/actions/workflows/codeql.yml)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-5dbb0f?style=for-the-badge)](https://github.com/pre-commit/pre-commit)
 [![Ruff](https://img.shields.io/badge/code%20style-ruff-000000?style=for-the-badge)](https://github.com/astral-sh/ruff)
 [![HACS Custom](https://img.shields.io/badge/HACS-CUSTOM-ff6e27?style=for-the-badge)](https://hacs.xyz/)
@@ -243,6 +244,12 @@ entities:
   - entity: button.skyradar_fusion_tracker_clear_additional_tracked
     name: "🧹 Wipe Target Registry"
 ```
+## 🔒 Security & Privacy
+
+- **Automated security scanning:** Continuously scanned on every commit, pull request, and weekly schedule with [GitHub CodeQL](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/actions/workflows/codeql.yml) and **Dependabot** vulnerability alerts.
+- **No telemetry or tracking:** This integration does not collect analytics or phone home — it only communicates with its configured data source and your local Home Assistant instance.
+- **Responsible disclosure:** Private vulnerability reporting is enabled. See [SECURITY.md](https://github.com/DonTranQuiL/ADSB-For-Home-assistant/security/policy) to report a security issue privately.
+
 ##  Credits 
 We need to thank JeanExtreme002 for his hard work to keep the FR24 API going! https://github.com/JeanExtreme002/FlightRadarAPI
 
