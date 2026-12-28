@@ -2,24 +2,28 @@ name-template: 'v$RESOLVED_VERSION'
 tag-template: 'v$RESOLVED_VERSION'
 categories:
   - title: '🚀 Features'
-    labels:
-      - 'feature'
-      - 'enhancement'
+    when:
+      labels:
+        - 'feature'
+        - 'enhancement'
   - title: '🐛 Bug Fixes'
-    labels:
-      - 'fix'
-      - 'bug'
+    when:
+      labels:
+        - 'fix'
+        - 'bug'
   - title: '🧰 Maintenance & Refactoring'
-    labels:
-      - 'chore'
-      - 'refactor'
-      - 'dependencies'
+    when:
+      labels:
+        - 'chore'
+        - 'refactor'
+        - 'dependencies'
   - title: '📖 Documentation'
-    labels:
-      - 'documentation'
-change-template: '- $TITLE @$AUTHOR (#$NUMBER)'
+    when:
+      labels:
+        - 'documentation'
+change-template: '- $CHANGE_TITLE @$CHANGE_AUTHOR ($CHANGE_REFERENCE)'
 template: |
   ## What's Changed
   $CHANGES
 
-  **Full Changelog**: https://github.com/DonTranQuiL/ADSB-For-Home-assistant/commits/$RESOLVED_VERSION
+  **Full Changelog**: https://github.com/$REPOSITORY/commits/$RESOLVED_VERSION
